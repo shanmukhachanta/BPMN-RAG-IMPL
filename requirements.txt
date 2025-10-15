@@ -1,0 +1,18 @@
+# Core Dependencies
+chromadb==0.4.22
+langchain==0.1.0
+langchain-community==0.0.10
+tiktoken==0.5.2
+
+# Ollama Integration
+ollama==0.1.6
+langchain-ollama==0.0.1
+
+# Additional LangChain Components
+langchain-core==0.1.10
+
+# XML Processing
+lxml==5.1.0
+
+# Utilities
+python-dotenv==1.0.0

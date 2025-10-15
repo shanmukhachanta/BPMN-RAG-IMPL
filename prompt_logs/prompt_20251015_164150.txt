@@ -1,0 +1,506 @@
+================================================================================
+PROMPT LOG
+================================================================================
+
+Timestamp: 2025-10-15 16:41:50
+LLM Model: llama3.1
+User Request: give me a user task for age
+
+================================================================================
+FULL PROMPT SENT TO LLM
+================================================================================
+
+Based on the user's request and the provided Camunda documentation, generate a complete BPMN XML workflow.
+
+USER REQUEST:
+give me a user task for age
+
+RELEVANT DOCUMENTATION:
+--- Document 1 (bpmn_diagram - configuration) ---
+BPMN Diagram - Positioning and Layout Guide
+
+COORDINATE SYSTEM:
+- Origin (0,0) is top-left corner
+- x increases to the right
+- y increases downward  
+- Units are pixels
+
+STANDARD LAYOUT PATTERN:
+
+Start Event: x="179" y="99" (center at 197, 117)
+First Task: x="270" y="77" (center at 320, 117)
+End Event: x="432" y="99" (center at 450, 117)
+
+HORIZONTAL SPACING:
+- Between start and task: ~90 pixels
+- Between task and end: ~160 pixels  
+- General rule: 90-100 pixels between elements
+
+VERTICAL ALIGNMENT:
+- Calculate centers to align on same horizontal line
+- Event center: bounds.y + 18 (half of 36)
+- Task center: bounds.y + 40 (half of 80)
+- For alignment: task.y = event.y - 22
+
+WAYPOINT CALCULATION:
+
+For flow from Start Event (x=179) to Task (x=270):
+1. Start center: x=179+18=197, y=99+18=117
+2. Task left edge: x=270, center y=77+40=117
+3. Waypoints: (197, 117) -> (270, 117)
+
+For flow from Task (x=270) to End Event (x=432):
+1. Task right edge: x=270+100=370, center y=117
+2. End center: x=432+18=450, y=99+18=117
+3. Waypoints: (370, 117) -> (432, 117)
+
+MULTIPLE TASKS:
+
+Task 1: x="270"
+Task 2: x="420" (270 + 100 + 50 spacing)
+Task 3: x="570" (420 + 100 + 50 spacing)
+
+PARALLEL PATHS:
+
+Upper path: y="60" (task center at y=100)
+Lower path: y="180" (task center at y=220)
+Gateway: y="90" (center at y=115, between paths)
+
+--- Document 2 (bpmn_diagram - configuration) ---
+BPMN Diagram - Positioning and Layout Guide
+
+COORDINATE SYSTEM:
+- Origin (0,0) is top-left corner
+- x increases to the right
+- y increases downward  
+- Units are pixels
+
+STANDARD LAYOUT PATTERN:
+
+Start Event: x="179" y="99" (center at 197, 117)
+First Task: x="270" y="77" (center at 320, 117)
+End Event: x="432" y="99" (center at 450, 117)
+
+HORIZONTAL SPACING:
+- Between start and task: ~90 pixels
+- Between task and end: ~160 pixels  
+- General rule: 90-100 pixels between elements
+
+VERTICAL ALIGNMENT:
+- Calculate centers to align on same horizontal line
+- Event center: bounds.y + 18 (half of 36)
+- Task center: bounds.y + 40 (half of 80)
+- For alignment: task.y = event.y - 22
+
+WAYPOINT CALCULATION:
+
+For flow from Start Event (x=179) to Task (x=270):
+1. Start center: x=179+18=197, y=99+18=117
+2. Task left edge: x=270, center y=77+40=117
+3. Waypoints: (197, 117) -> (270, 117)
+
+For flow from Task (x=270) to End Event (x=432):
+1. Task right edge: x=270+100=370, center y=117
+2. End center: x=432+18=450, y=99+18=117
+3. Waypoints: (370, 117) -> (432, 117)
+
+MULTIPLE TASKS:
+
+Task 1: x="270"
+Task 2: x="420" (270 + 100 + 50 spacing)
+Task 3: x="570" (420 + 100 + 50 spacing)
+
+PARALLEL PATHS:
+
+Upper path: y="60" (task center at y=100)
+Lower path: y="180" (task center at y=220)
+Gateway: y="90" (center at y=115, between paths)
+
+--- Document 3 (user_task - xml_example) ---
+User Task - Basic XML Structure
+
+Minimal valid User Task in Camunda 8.5:
+
+<bpmn:userTask id='Activity_ReviewDocument' name='Review Document'>
+  <bpmn:extensionElements>
+    <zeebe:assignmentDefinition assignee='john.doe' />
+    <zeebe:userTask />
+  </bpmn:extensionElements>
+</bpmn:userTask>
+
+CRITICAL REQUIREMENTS:
+- Must include <zeebe:userTask /> extension element
+- Must include zeebe:assignmentDefinition element
+- Element name is zeebe:assignmentDefinition (capital A, capital D)
+
+Explanation:
+- id: Unique identifier for the user task (required)
+- name: Human-readable task name displayed in Tasklist (recommended)
+- zeebe:assignmentDefinition: Defines who can work on this task (required)
+- zeebe:userTask: Marks this as a Zeebe-managed user task (required)
+- assignee: Directly assigns task to specific user
+
+This is the simplest valid user task that will work in Camunda 8.5.
+
+--- Document 4 (user_task - element_definition) ---
+User Task - BPMN Element Definition
+
+A user task is used to model work that needs to be done by a human actor. When the process instance arrives at such a user task, a new user task instance is created at Zeebe. The process instance stops at this point and waits until the user task instance is completed.
+
+A user task is marked as a Zeebe user task by the zeebe:userTask extension element. Without the zeebe:userTask extension element, the user task behaves like a service task with job worker implementation.
+
+Key Characteristics:
+- Requires zeebe:userTask extension element
+- Creates a user task instance in Tasklist
+- Process instance waits for completion
+- Can be assigned to specific users or groups
+- Can include forms for data collection
+- Supports due dates and follow-up dates
+- Supports task headers for additional context
+- Supports variable mappings
+
+Common Use Cases:
+- Approval workflows (document approval, expense approval)
+- Review processes (code review, content review)
+- Data entry tasks (form submission, information capture)
+- Manual validation (quality checks, compliance verification)
+- Decision-making steps (route selection, option choice)
+
+--- Document 5 (user_task - best_practice) ---
+User Task - Best Practices
+
+ASSIGNMENT BEST PRACTICES:
+
+1. Always Include zeebe:userTask Element
+CRITICAL: Don't forget <zeebe:userTask /> extension element.
+Without it, task behaves like service task.
+
+2. Use Correct Element Capitalization
+Correct: zeebe:assignmentDefinition (capital A, capital D)
+Wrong: zeebe:assignmentDefinition (lowercase)
+
+3. Prefer Groups Over Individual Users
+Good: candidateGroups='approvers'
+Avoid: candidateUsers='john, jane, mike'
+
+Groups provide flexibility when team members change.
+
+4. Use Expressions for Dynamic Assignment
+When assignment depends on data:
+assignee='= default_controller'
+candidateGroups='= reviewer_roles'
+
+Enables data-driven assignment.
+
+5. Match User IDs to Authentication
+- Camunda 8 (email): Use email addresses
+- In SaaS: User IDs are lowercase
+- IAM: Use IAM username
+
+FORM BEST PRACTICES:
+
+1. Use Camunda Forms When Possible
+Advantages:
+- Visual editing in Modeler
+- Displayed in Tasklist
+- Automatic variable mapping
+- Version controlled with process
+
+2. Match Form Field IDs to Variable Names
+If gateway uses 'approvalDecision':
+- Form field ID: 'approvalDecision'
+- Automatic mapping, no confusion
+
+3. Deploy Forms with Process
+Ensure forms deployed before starting instances.
+
+SCHEDULING BEST PRACTICES:
+
+1. Use ISO 8601 Format with Timezone
+Required: 2023-02-28T13:13:10+02:00
+Not valid: 2023-02-28 13:13:10
+
+2. Use Expressions for Relative Dates
+Good: followUpDate='= now() + duration("P12D")'
+Avoid: Hard-coded future dates
+
+3. Set Appropriate Due Dates
+Based on SLAs and business requirements.
+
+NAMING:
+
+1. Use Descriptive Task Names
+Good: 'Approve Purchase Order'
+Avoid: 'Approval'
+
+2. Use Descriptive IDs
+Good: 'Activity_ApproveOrder'
+Avoid: 'Activity_1'
+
+VARIABLE MAPPINGS:
+
+1. Use When Needed
+Don't map unnecessarily if default behavior works.
+
+2. Simplify Form Data
+Map only required variables to forms.
+
+3. Structure Output
+Use output mapping to organize results.
+
+--- Document 6 (user_task - xml_example) ---
+User Task - Assignment with Candidate Users
+
+Example showing user-based assignment:
+
+<bpmn:userTask id='Activity_ReviewCode' name='Review Code'>
+  <bpmn:extensionElements>
+    <zeebe:assignmentDefinition candidateUsers='john.doe, jane.smith' />
+    <zeebe:userTask />
+  </bpmn:extensionElements>
+</bpmn:userTask>
+
+Features:
+- candidateUsers attribute specifies one or more specific users
+- Multiple users separated by commas
+- Any of the specified users can claim the task
+- User identifiers must match those in your identity system
+
+Use Case: When a task should be assigned to specific individuals rather than groups.
+
+Task Visibility: This task will appear in Tasklist for users 'john.doe' AND 'jane.smith'. Either can claim and complete it.
+
+--- Document 7 (user_task - xml_example) ---
+User Task - Direct Assignment to Single User (Assignee)
+
+Example showing direct assignment:
+
+<bpmn:userTask id='Activity_PersonalTask' name='Complete Personal Task'>
+  <bpmn:extensionElements>
+    <zeebe:assignmentDefinition assignee='john.doe' />
+    <zeebe:userTask />
+  </bpmn:extensionElements>
+</bpmn:userTask>
+
+Features:
+- assignee attribute directly assigns task to one specific user
+- Tasklist automatically claims the task for this user
+- Only the specified user can see and complete the task
+- User identifier must match identity system
+- The assignee must adhere to the userId field's case-sensitivity requirements
+
+Important: In SaaS, all user IDs are converted to lowercase by default (based on email addresses)
+
+Unique Identifier by Authentication Method:
+- Camunda 8 login (email, Google, GitHub): email address
+- Default Basic Auth (Elasticsearch): username
+- IAM: username
+
+Use Case: When a task must be completed by a specific person and cannot be delegated.
+
+Task Visibility: This task will appear ONLY in john.doe's Tasklist and is automatically assigned to them.
+
+--- Document 8 (user_task - requirement) ---
+User Task - Assignment Requirements in Camunda 8.5
+
+MANDATORY REQUIREMENTS:
+
+1. zeebe:userTask Extension Element Required
+Every Zeebe-managed user task MUST have <zeebe:userTask /> extension element.
+
+Valid:
+<bpmn:extensionElements>
+  <zeebe:assignmentDefinition candidateGroups='team' />
+  <zeebe:userTask />
+</bpmn:extensionElements>
+
+Invalid:
+<bpmn:extensionElements>
+  <zeebe:assignmentDefinition candidateGroups='team' />
+  <!-- Missing zeebe:userTask element -->
+</bpmn:extensionElements>
+
+Without zeebe:userTask element, the task behaves like a service task with job worker implementation.
+
+2. Assignment Definition Element
+User tasks should have zeebe:assignmentDefinition element.
+Note: Element name is zeebe:assignmentDefinition (capital A, capital D)
+
+3. At Least One Assignment Method
+Specify at least ONE of the following:
+- assignee: One specific user
+- candidateUsers: One or more users (comma-separated)
+- candidateGroups: One or more groups (comma-separated)
+
+Valid Examples:
+assignee='john.doe'
+candidateUsers='john.doe, jane.smith'
+candidateGroups='managers, team-leads'
+
+4. Multiple Assignment Methods Can Coexist
+You can combine different assignment methods:
+
+<zeebe:assignmentDefinition assignee='= default_controller' candidateGroups='controllers, auditors' />
+
+This makes the task visible to the assignee AND users in candidate groups.
+
+5. Assignee Case Sensitivity
+The assignee attribute must adhere to the userId field's case-sensitivity requirements.
+In SaaS: All user IDs converted to lowercase by default (based on email addresses).
+
+BEST PRACTICES:
+
+1. Always Include zeebe:userTask
+Don't forget this extension element - it's what makes it a Zeebe user task.
+
+2. Use Static Values or Expressions
+Static: candidateGroups='managers'
+Expression: candidateGroups='= reviewer_roles'
+
+3. Match User IDs to Authentication Method
+- Camunda 8 (email login): Use email address
+- Basic Auth: Use username
+- IAM: Use username
+
+--- Document 9 (user_task - feature_comparison) ---
+User Task - Job Worker Implementation
+
+Camunda 8.5 supports two user task implementations:
+
+1. Zeebe User Tasks (Recommended for 8.5+)
+2. Job Worker Implementation (Legacy, for compatibility)
+
+ZEEBE USER TASKS:
+
+Marked by zeebe:userTask extension element:
+<bpmn:userTask id='task1'>
+  <bpmn:extensionElements>
+    <zeebe:assignmentDefinition candidateGroups='team' />
+    <zeebe:userTask />
+  </bpmn:extensionElements>
+</bpmn:userTask>
+
+Features:
+- Full task lifecycle managed by Zeebe
+- Visible in Tasklist
+- Assignments, scheduling, forms
+- Zeebe User Task API
+- Recommended for Camunda 8.5
+
+JOB WORKER IMPLEMENTATION:
+
+Without zeebe:userTask element:
+<bpmn:userTask id='task1'>
+  <bpmn:extensionElements>
+    <!-- No zeebe:userTask element -->
+  </bpmn:extensionElements>
+</bpmn:userTask>
+
+Features:
+- Behaves like service task
+- Creates job with type io.camunda.zeebe:userTask
+- External job worker processes
+- Custom lifecycle management
+- Limited Zeebe integration
+
+Limitations of Job Worker Implementation:
+- No lifecycle insight in engine
+- Limited metrics and reporting
+- Assignment/scheduling in task headers only
+- Cannot use Zeebe User Task API
+- Must manage task state externally
+- Limited to service task capabilities
+
+When to Use Job Worker:
+- Upgrading from Camunda 8.4 or earlier
+- Require very specific custom implementation
+- Incompatible with Zeebe user task features
+
+Migration:
+If using Camunda 8.4 or earlier and upgraded to 8.5:
+- Existing tasks use job worker implementation
+- Consider migrating to Zeebe user tasks
+- Refer to migration guide for details
+
+Form Reference Differences:
+Zeebe user tasks: externalReference attribute
+Job worker tasks: formKey attribute
+
+<zeebe:formDefinition externalReference='custom' />  (Zeebe)
+<zeebe:formDefinition formKey='custom' />  (Job worker)
+
+--- Document 10 (user_task - configuration) ---
+User Task - Task Scheduling Configuration
+
+Scheduling in Camunda 8.5 uses zeebe:taskSchedule extension element.
+
+Syntax:
+<zeebe:taskSchedule dueDate='expression' followUpDate='expression' />
+
+Attributes:
+- dueDate: Specifies the due date of the user task
+- followUpDate: Specifies the follow-up date of the user task
+- Both are optional, can specify one or both
+
+Date Format Requirements:
+Must be ISO 8601 combined date and time representation with timezone:
+
+Valid Formats:
+- 2019-10-01T12:00:00Z (UTC time)
+- 2019-10-02T08:09:40+02:00 (UTC plus two hours zone offset)
+- 2019-10-02T08:09:40+02:00[Europe/Berlin] (with zone id)
+
+Static Values:
+<zeebe:taskSchedule dueDate='2023-02-28T13:13:10+02:00' />
+
+Expression Examples from Documentation:
+<zeebe:taskSchedule dueDate='= schedule.dueDate' followUpDate='= now() + duration("PT15S")' />
+
+Duration Function:
+Use duration() function with ISO 8601 duration format:
+- PT15S = 15 seconds
+- PT5M = 5 minutes
+- PT1H = 1 hour
+- P1D = 1 day
+- P12D = 12 days (as in official example)
+
+Real Example from Official Docs:
+<zeebe:taskSchedule dueDate='= task_finished_deadline' followUpDate='= now() + duration("P12D")' />
+
+Expression Evaluation:
+- Expressions evaluated on activating the user task
+- Must result in string conforming to ISO 8601
+- Can reference process variables
+
+Use Cases:
+- dueDate: When task must be completed by
+- followUpDate: When user should start working on task
+
+Tasklist Behavior:
+- Tasks display due dates
+- Overdue tasks highlighted
+- Can sort/filter by dates
+
+
+🚨 CRITICAL INSTRUCTIONS:
+
+1. Use the EXACT namespace structure from the system prompt
+2. Include ALL elements in the process section (start, flows, tasks, end)
+3. Include complete BPMNDiagram section with BPMNPlane wrapper
+4. Use correct namespace prefixes: bpmn:, zeebe:, bpmndi:, dc:, di:
+5. Copy the structure from the examples, don't invent your own
+
+REQUIREMENTS:
+1. Analyze the user request to identify required BPMN elements
+2. Use the provided documentation to ensure correct XML structure
+3. Generate a complete, valid BPMN process definition
+4. Include proper sequence flows between elements
+5. Add meaningful IDs and names to all elements
+6. Include start and end events
+7. Ensure all Zeebe extension elements are correct for Camunda 8.5
+
+Generate the BPMN XML workflow now. Return ONLY the XML, no other text.
+
+================================================================================
+END OF PROMPT
+================================================================================

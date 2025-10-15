@@ -1,0 +1,239 @@
+{
+    "knowledge_base": {
+      "source": "Camunda 8.5 Official Documentation - VERIFIED",
+      "element": "user_task",
+      "version": "8.5",
+      "created_date": "2025-10-15",
+      "document_count": 15,
+      "verification_url": "https://docs.camunda.io/docs/8.5/components/modeler/bpmn/user-tasks/"
+    },
+    "documents": [
+      {
+        "id": "xml_user_task_complete_workflow",
+        "content": "User Task - Complete Workflow Example with BPMN Diagram\n\nThis is a COMPLETE, VALID workflow showing how user tasks integrate with start events, end events, sequence flows, and the BPMN Diagram section.\n\nCOMPLETE WORKFLOW XML:\n\n<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<bpmn:definitions xmlns:bpmn=\"http://www.omg.org/spec/BPMN/20100524/MODEL\"\n                  xmlns:bpmndi=\"http://www.omg.org/spec/BPMN/20100524/DI\"\n                  xmlns:dc=\"http://www.omg.org/spec/DD/20100524/DC\"\n                  xmlns:di=\"http://www.omg.org/spec/DD/20100524/DI\"\n                  xmlns:zeebe=\"http://camunda.org/schema/zeebe/1.0\"\n                  id=\"Definitions_1\"\n                  targetNamespace=\"http://bpmn.io/schema/bpmn\"\n                  exporter=\"Camunda Modeler\"\n                  exporterVersion=\"5.24.0\">\n  <bpmn:process id=\"Process_UserTaskExample\" name=\"User Task Example\" isExecutable=\"true\">\n    <bpmn:startEvent id=\"StartEvent_1\" name=\"Start\">\n      <bpmn:outgoing>Flow_1</bpmn:outgoing>\n    </bpmn:startEvent>\n    <bpmn:userTask id=\"Activity_ApproveRequest\" name=\"Approve Request\">\n      <bpmn:extensionElements>\n        <zeebe:assignmentDefinition candidateGroups=\"approvers\" />\n        <zeebe:userTask />\n      </bpmn:extensionElements>\n      <bpmn:incoming>Flow_1</bpmn:incoming>\n      <bpmn:outgoing>Flow_2</bpmn:outgoing>\n    </bpmn:userTask>\n    <bpmn:endEvent id=\"EndEvent_1\" name=\"End\">\n      <bpmn:incoming>Flow_2</bpmn:incoming>\n    </bpmn:endEvent>\n    <bpmn:sequenceFlow id=\"Flow_1\" sourceRef=\"StartEvent_1\" targetRef=\"Activity_ApproveRequest\" />\n    <bpmn:sequenceFlow id=\"Flow_2\" sourceRef=\"Activity_ApproveRequest\" targetRef=\"EndEvent_1\" />\n  </bpmn:process>\n  <bpmndi:BPMNDiagram id=\"BPMNDiagram_1\">\n    <bpmndi:BPMNPlane id=\"BPMNPlane_1\" bpmnElement=\"Process_UserTaskExample\">\n      <bpmndi:BPMNShape id=\"StartEvent_1_di\" bpmnElement=\"StartEvent_1\">\n        <dc:Bounds x=\"179\" y=\"99\" width=\"36\" height=\"36\" />\n        <bpmndi:BPMNLabel>\n          <dc:Bounds x=\"185\" y=\"142\" width=\"24\" height=\"14\" />\n        </bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"Activity_ApproveRequest_di\" bpmnElement=\"Activity_ApproveRequest\">\n        <dc:Bounds x=\"270\" y=\"77\" width=\"100\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"EndEvent_1_di\" bpmnElement=\"EndEvent_1\">\n        <dc:Bounds x=\"432\" y=\"99\" width=\"36\" height=\"36\" />\n        <bpmndi:BPMNLabel>\n          <dc:Bounds x=\"440\" y=\"142\" width=\"20\" height=\"14\" />\n        </bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNEdge id=\"Flow_1_di\" bpmnElement=\"Flow_1\">\n        <di:waypoint x=\"215\" y=\"117\" />\n        <di:waypoint x=\"270\" y=\"117\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"Flow_2_di\" bpmnElement=\"Flow_2\">\n        <di:waypoint x=\"370\" y=\"117\" />\n        <di:waypoint x=\"432\" y=\"117\" />\n      </bpmndi:BPMNEdge>\n    </bpmndi:BPMNPlane>\n  </bpmndi:BPMNDiagram>\n</bpmn:definitions>\n\nKEY CONCEPTS:\n\n1. BPMN Diagram Structure:\n   - <bpmndi:BPMNDiagram> wraps the entire visual layout\n   - <bpmndi:BPMNPlane> links to the process via bpmnElement=\"Process_ID\"\n   - Contains all shapes and edges\n\n2. Task Shape Linking:\n   - User task ID: Activity_ApproveRequest\n   - Shape ID: Activity_ApproveRequest_di (task ID + \"_di\")\n   - bpmnElement=\"Activity_ApproveRequest\" links shape to task\n\n3. Start Event Shape:\n   - Element ID: StartEvent_1\n   - Shape ID: StartEvent_1_di\n   - Size: width=\"36\" height=\"36\" (standard for events)\n   - Position: x=\"179\" y=\"99\"\n\n4. User Task Shape:\n   - Element ID: Activity_ApproveRequest\n   - Shape ID: Activity_ApproveRequest_di\n   - Size: width=\"100\" height=\"80\" (standard for tasks)\n   - Position: x=\"270\" y=\"77\"\n\n5. End Event Shape:\n   - Element ID: EndEvent_1\n   - Shape ID: EndEvent_1_di\n   - Size: width=\"36\" height=\"36\"\n   - Position: x=\"432\" y=\"99\"\n\n6. Sequence Flow Edges:\n   - Flow ID: Flow_1\n   - Edge ID: Flow_1_di\n   - bpmnElement=\"Flow_1\" links edge to flow\n   - Uses <di:waypoint> elements for line coordinates\n\n7. Coordinate System:\n   - Origin (0,0) is top-left\n   - x increases to the right\n   - y increases downward\n   - Units are pixels\n\n8. Standard Spacing:\n   - Horizontal gap between elements: 90-100 pixels\n   - Vertical alignment: Center elements on same y-coordinate\n   - Start at x=150-180 for first element\n\n9. Waypoint Calculation:\n   - Start event center: x=179+18=197, y=99+18=117\n   - User task left edge: x=270\n   - Flow waypoints: (197,117) -> (270,117)\n   - Task center: x=270+50=320, y=77+40=117\n   - End event left edge: x=432\n   - Flow waypoints: (370,117) -> (432,117)\n\n10. MANDATORY Elements:\n    - Every task/event MUST have corresponding BPMNShape\n    - Every sequence flow MUST have corresponding BPMNEdge\n    - Shape IDs typically add \"_di\" suffix to element ID\n    - bpmnElement attribute MUST match element ID exactly\n\nThis structure ensures the workflow displays correctly in Camunda Modeler.",
+        "metadata": {
+          "type": "documentation",
+          "doc_category": "xml_example",
+          "element_type": "user_task",
+          "example_complexity": "complete_workflow",
+          "camunda_version": "8.5",
+          "features": ["complete_workflow", "bpmn_diagram", "visual_layout", "positioning"],
+          "has_diagram": true,
+          "source": "Camunda 8.5 Official Documentation"
+        }
+      },
+      {
+        "id": "doc_user_task_definition",
+        "content": "User Task - BPMN Element Definition\n\nA user task is used to model work that needs to be done by a human actor. When the process instance arrives at such a user task, a new user task instance is created at Zeebe. The process instance stops at this point and waits until the user task instance is completed.\n\nA user task is marked as a Zeebe user task by the zeebe:userTask extension element. Without the zeebe:userTask extension element, the user task behaves like a service task with job worker implementation.\n\nKey Characteristics:\n- Requires zeebe:userTask extension element\n- Creates a user task instance in Tasklist\n- Process instance waits for completion\n- Can be assigned to specific users or groups\n- Can include forms for data collection\n- Supports due dates and follow-up dates\n- Supports task headers for additional context\n- Supports variable mappings\n\nCommon Use Cases:\n- Approval workflows (document approval, expense approval)\n- Review processes (code review, content review)\n- Data entry tasks (form submission, information capture)\n- Manual validation (quality checks, compliance verification)\n- Decision-making steps (route selection, option choice)",
+        "metadata": {
+          "type": "documentation",
+          "doc_category": "element_definition",
+          "element_type": "user_task",
+          "camunda_version": "8.5",
+          "source": "Camunda 8.5 Official Documentation",
+          "source_url": "https://docs.camunda.io/docs/8.5/components/modeler/bpmn/user-tasks/",
+          "topics": ["user_task", "human_task", "zeebe_user_task", "tasklist", "assignment"]
+        }
+      },
+      {
+        "id": "xml_user_task_basic",
+        "content": "User Task - Basic XML Structure\n\nMinimal valid User Task in Camunda 8.5:\n\n<bpmn:userTask id='Activity_ReviewDocument' name='Review Document'>\n  <bpmn:extensionElements>\n    <zeebe:assignmentDefinition assignee='john.doe' />\n    <zeebe:userTask />\n  </bpmn:extensionElements>\n</bpmn:userTask>\n\nCRITICAL REQUIREMENTS:\n- Must include <zeebe:userTask /> extension element\n- Must include zeebe:assignmentDefinition element\n- Element name is zeebe:assignmentDefinition (capital A, capital D)\n\nExplanation:\n- id: Unique identifier for the user task (required)\n- name: Human-readable task name displayed in Tasklist (recommended)\n- zeebe:assignmentDefinition: Defines who can work on this task (required)\n- zeebe:userTask: Marks this as a Zeebe-managed user task (required)\n- assignee: Directly assigns task to specific user\n\nThis is the simplest valid user task that will work in Camunda 8.5.",
+        "metadata": {
+          "type": "documentation",
+          "doc_category": "xml_example",
+          "element_type": "user_task",
+          "example_complexity": "basic",
+          "camunda_version": "8.5",
+          "features": ["assignee", "zeebe_user_task"],
+          "source": "Camunda 8.5 Official Documentation"
+        }
+      },
+      {
+        "id": "xml_user_task_candidate_groups",
+        "content": "User Task - Assignment with Candidate Groups\n\nExample showing group-based assignment:\n\n<bpmn:userTask id='Activity_ApproveRequest' name='Approve Request'>\n  <bpmn:extensionElements>\n    <zeebe:assignmentDefinition candidateGroups='managers, team-leads' />\n    <zeebe:userTask />\n  </bpmn:extensionElements>\n</bpmn:userTask>\n\nFeatures:\n- candidateGroups attribute specifies one or more groups\n- Multiple groups separated by commas (with or without spaces)\n- Any user belonging to ANY of these groups can claim the task\n- Groups must exist in your identity provider\n\nNote: Element is zeebe:assignmentDefinition (capital A and D)\n\nUse Case: When a task can be completed by any member of specific roles or departments.\n\nTask Visibility: This task will appear in Tasklist for all users who belong to either 'managers' OR 'team-leads' group.",
+        "metadata": {
+          "type": "documentation",
+          "doc_category": "xml_example",
+          "element_type": "user_task",
+          "example_complexity": "standard",
+          "camunda_version": "8.5",
+          "features": ["candidate_groups", "multiple_groups"],
+          "assignment_type": "group_based",
+          "source": "Camunda 8.5 Official Documentation"
+        }
+      },
+      {
+        "id": "xml_user_task_candidate_users",
+        "content": "User Task - Assignment with Candidate Users\n\nExample showing user-based assignment:\n\n<bpmn:userTask id='Activity_ReviewCode' name='Review Code'>\n  <bpmn:extensionElements>\n    <zeebe:assignmentDefinition candidateUsers='john.doe, jane.smith' />\n    <zeebe:userTask />\n  </bpmn:extensionElements>\n</bpmn:userTask>\n\nFeatures:\n- candidateUsers attribute specifies one or more specific users\n- Multiple users separated by commas\n- Any of the specified users can claim the task\n- User identifiers must match those in your identity system\n\nUse Case: When a task should be assigned to specific individuals rather than groups.\n\nTask Visibility: This task will appear in Tasklist for users 'john.doe' AND 'jane.smith'. Either can claim and complete it.",
+        "metadata": {
+          "type": "documentation",
+          "doc_category": "xml_example",
+          "element_type": "user_task",
+          "example_complexity": "standard",
+          "camunda_version": "8.5",
+          "features": ["candidate_users", "specific_users"],
+          "assignment_type": "user_based",
+          "source": "Camunda 8.5 Official Documentation"
+        }
+      },
+      {
+        "id": "xml_user_task_assignee",
+        "content": "User Task - Direct Assignment to Single User (Assignee)\n\nExample showing direct assignment:\n\n<bpmn:userTask id='Activity_PersonalTask' name='Complete Personal Task'>\n  <bpmn:extensionElements>\n    <zeebe:assignmentDefinition assignee='john.doe' />\n    <zeebe:userTask />\n  </bpmn:extensionElements>\n</bpmn:userTask>\n\nFeatures:\n- assignee attribute directly assigns task to one specific user\n- Tasklist automatically claims the task for this user\n- Only the specified user can see and complete the task\n- User identifier must match identity system\n- The assignee must adhere to the userId field's case-sensitivity requirements\n\nImportant: In SaaS, all user IDs are converted to lowercase by default (based on email addresses)\n\nUnique Identifier by Authentication Method:\n- Camunda 8 login (email, Google, GitHub): email address\n- Default Basic Auth (Elasticsearch): username\n- IAM: username\n\nUse Case: When a task must be completed by a specific person and cannot be delegated.\n\nTask Visibility: This task will appear ONLY in john.doe's Tasklist and is automatically assigned to them.",
+        "metadata": {
+          "type": "documentation",
+          "doc_category": "xml_example",
+          "element_type": "user_task",
+          "example_complexity": "standard",
+          "camunda_version": "8.5",
+          "features": ["assignee", "direct_assignment", "auto_claim"],
+          "assignment_type": "direct",
+          "source": "Camunda 8.5 Official Documentation"
+        }
+      },
+      {
+        "id": "xml_user_task_with_form",
+        "content": "User Task - With Form Definition\n\nExample showing Camunda Form integration:\n\n<bpmn:userTask id='Activity_Configure' name='Configure'>\n  <bpmn:extensionElements>\n    <zeebe:formDefinition formId='configure-control-process' />\n    <zeebe:assignmentDefinition candidateGroups='controllers' />\n    <zeebe:userTask />\n  </bpmn:extensionElements>\n</bpmn:userTask>\n\nFeatures:\n- zeebe:formDefinition with formId attribute links a Camunda Form\n- formId references the form ID defined in Camunda Modeler\n- Form appears in Tasklist when user opens the task\n- Form data is captured as process variables on completion\n- Form ID references always refer to the latest deployed version\n\nForm Behavior:\n- User opens task in Tasklist\n- Form is displayed with input fields\n- User fills form and submits\n- Form data becomes process variables\n- Task is completed automatically on form submission\n\nAlternative: Custom Form Reference\nFor custom forms, use externalReference attribute:\n<zeebe:formDefinition externalReference='custom-key' />\n\nNote: The form must be created and deployed separately using Camunda Modeler.",
+        "metadata": {
+          "type": "documentation",
+          "doc_category": "xml_example",
+          "element_type": "user_task",
+          "example_complexity": "standard",
+          "camunda_version": "8.5",
+          "features": ["form_definition", "form_id", "camunda_forms"],
+          "has_form": true,
+          "source": "Camunda 8.5 Official Documentation"
+        }
+      },
+      {
+        "id": "xml_user_task_expression_assignment",
+        "content": "User Task - Dynamic Assignment Using Expressions\n\nExample showing expression-based assignment:\n\n<bpmn:userTask id='Activity_ManagerApproval' name='Manager Approval'>\n  <bpmn:extensionElements>\n    <zeebe:assignmentDefinition assignee='= default_controller' candidateGroups='controllers, auditors' />\n    <zeebe:userTask />\n  </bpmn:extensionElements>\n</bpmn:userTask>\n\nFeatures:\n- Uses FEEL expressions (prefix with '=')\n- assignee, candidateUsers, or candidateGroups can use expressions\n- Values resolved from process variables at runtime\n- Enables dynamic routing based on workflow data\n- Expressions are evaluated on activating the user task\n- Must result in a string for assignee\n- Must result in list of strings for candidateUsers and candidateGroups\n\nExpression Examples:\n- assignee='= book.author'\n- candidateUsers='= remove(reviewers, book.author)'\n- candidateGroups='= reviewer_roles'\n\nUse Case: When assignment depends on workflow data, such as assigning to the employee's manager or dynamically determined reviewers.\n\nRuntime Behavior: When the task is reached, expressions are evaluated using current process variables, and the task is assigned based on the result.",
+        "metadata": {
+          "type": "documentation",
+          "doc_category": "xml_example",
+          "element_type": "user_task",
+          "example_complexity": "advanced",
+          "camunda_version": "8.5",
+          "features": ["expressions", "dynamic_assignment", "feel"],
+          "assignment_type": "expression_based",
+          "source": "Camunda 8.5 Official Documentation"
+        }
+      },
+      {
+        "id": "xml_user_task_complete",
+        "content": "User Task - Complete Example with All Features\n\nComprehensive example from official documentation:\n\n<bpmn:userTask id='configure' name='Configure'>\n  <bpmn:extensionElements>\n    <zeebe:formDefinition formId='configure-control-process' />\n    <zeebe:assignmentDefinition assignee='= default_controller' candidateGroups='controllers, auditors' />\n    <zeebe:taskSchedule dueDate='= task_finished_deadline' followUpDate='= now() + duration(\"P12D\")' />\n    <zeebe:userTask />\n  </bpmn:extensionElements>\n</bpmn:userTask>\n\nFeatures Demonstrated:\n1. zeebe:formDefinition - Links Camunda Form by form ID\n2. zeebe:assignmentDefinition - Combines expression assignee with candidate groups\n3. zeebe:taskSchedule - Due date from variable, follow-up date with expression\n4. zeebe:userTask - Required extension element marking this as Zeebe user task\n\nTask Schedule Details:\n- dueDate uses variable: = task_finished_deadline\n- followUpDate uses expression: = now() + duration(\"P12D\") (12 days from now)\n- Both must conform to ISO 8601 combined date and time representation\n\nUse Case: Complex user tasks requiring form integration, flexible assignment, and time-based scheduling with expressions.",
+        "metadata": {
+          "type": "documentation",
+          "doc_category": "xml_example",
+          "element_type": "user_task",
+          "example_complexity": "advanced",
+          "camunda_version": "8.5",
+          "features": ["form", "due_date", "follow_up_date", "expressions", "candidate_groups"],
+          "has_form": true,
+          "has_schedule": true,
+          "source": "Camunda 8.5 Official Documentation"
+        }
+      },
+      {
+        "id": "req_user_task_assignment",
+        "content": "User Task - Assignment Requirements in Camunda 8.5\n\nMANDATORY REQUIREMENTS:\n\n1. zeebe:userTask Extension Element Required\nEvery Zeebe-managed user task MUST have <zeebe:userTask /> extension element.\n\nValid:\n<bpmn:extensionElements>\n  <zeebe:assignmentDefinition candidateGroups='team' />\n  <zeebe:userTask />\n</bpmn:extensionElements>\n\nInvalid:\n<bpmn:extensionElements>\n  <zeebe:assignmentDefinition candidateGroups='team' />\n  <!-- Missing zeebe:userTask element -->\n</bpmn:extensionElements>\n\nWithout zeebe:userTask element, the task behaves like a service task with job worker implementation.\n\n2. Assignment Definition Element\nUser tasks should have zeebe:assignmentDefinition element.\nNote: Element name is zeebe:assignmentDefinition (capital A, capital D)\n\n3. At Least One Assignment Method\nSpecify at least ONE of the following:\n- assignee: One specific user\n- candidateUsers: One or more users (comma-separated)\n- candidateGroups: One or more groups (comma-separated)\n\nValid Examples:\nassignee='john.doe'\ncandidateUsers='john.doe, jane.smith'\ncandidateGroups='managers, team-leads'\n\n4. Multiple Assignment Methods Can Coexist\nYou can combine different assignment methods:\n\n<zeebe:assignmentDefinition assignee='= default_controller' candidateGroups='controllers, auditors' />\n\nThis makes the task visible to the assignee AND users in candidate groups.\n\n5. Assignee Case Sensitivity\nThe assignee attribute must adhere to the userId field's case-sensitivity requirements.\nIn SaaS: All user IDs converted to lowercase by default (based on email addresses).\n\nBEST PRACTICES:\n\n1. Always Include zeebe:userTask\nDon't forget this extension element - it's what makes it a Zeebe user task.\n\n2. Use Static Values or Expressions\nStatic: candidateGroups='managers'\nExpression: candidateGroups='= reviewer_roles'\n\n3. Match User IDs to Authentication Method\n- Camunda 8 (email login): Use email address\n- Basic Auth: Use username\n- IAM: Use username",
+        "metadata": {
+          "type": "documentation",
+          "doc_category": "requirement",
+          "element_type": "user_task",
+          "requirement_type": "assignment",
+          "camunda_version": "8.5",
+          "severity": "mandatory",
+          "source": "Camunda 8.5 Official Documentation"
+        }
+      },
+      {
+        "id": "config_user_task_scheduling",
+        "content": "User Task - Task Scheduling Configuration\n\nScheduling in Camunda 8.5 uses zeebe:taskSchedule extension element.\n\nSyntax:\n<zeebe:taskSchedule dueDate='expression' followUpDate='expression' />\n\nAttributes:\n- dueDate: Specifies the due date of the user task\n- followUpDate: Specifies the follow-up date of the user task\n- Both are optional, can specify one or both\n\nDate Format Requirements:\nMust be ISO 8601 combined date and time representation with timezone:\n\nValid Formats:\n- 2019-10-01T12:00:00Z (UTC time)\n- 2019-10-02T08:09:40+02:00 (UTC plus two hours zone offset)\n- 2019-10-02T08:09:40+02:00[Europe/Berlin] (with zone id)\n\nStatic Values:\n<zeebe:taskSchedule dueDate='2023-02-28T13:13:10+02:00' />\n\nExpression Examples from Documentation:\n<zeebe:taskSchedule dueDate='= schedule.dueDate' followUpDate='= now() + duration(\"PT15S\")' />\n\nDuration Function:\nUse duration() function with ISO 8601 duration format:\n- PT15S = 15 seconds\n- PT5M = 5 minutes\n- PT1H = 1 hour\n- P1D = 1 day\n- P12D = 12 days (as in official example)\n\nReal Example from Official Docs:\n<zeebe:taskSchedule dueDate='= task_finished_deadline' followUpDate='= now() + duration(\"P12D\")' />\n\nExpression Evaluation:\n- Expressions evaluated on activating the user task\n- Must result in string conforming to ISO 8601\n- Can reference process variables\n\nUse Cases:\n- dueDate: When task must be completed by\n- followUpDate: When user should start working on task\n\nTasklist Behavior:\n- Tasks display due dates\n- Overdue tasks highlighted\n- Can sort/filter by dates",
+        "metadata": {
+          "type": "documentation",
+          "doc_category": "configuration",
+          "element_type": "user_task",
+          "config_aspect": "scheduling",
+          "camunda_version": "8.5",
+          "features": ["due_date", "follow_up_date", "scheduling", "expressions"],
+          "source": "Camunda 8.5 Official Documentation"
+        }
+      },
+      {
+        "id": "config_user_task_forms",
+        "content": "User Task - Form Configuration\n\nCamunda 8.5 supports multiple form types through zeebe:formDefinition element.\n\nFORM TYPE 1: Camunda Forms (Recommended)\n\nSyntax:\n<zeebe:formDefinition formId='configure-control-process' />\n\nFeatures:\n- formId attribute references Camunda Form by ID\n- Forms deployed with or separately from process\n- Form ID references always use latest deployed version\n- Visual form editing in Camunda Modeler\n- Displayed in Tasklist\n- Form data automatically becomes process variables\n\nFORM TYPE 2: Custom Form Reference\n\nSyntax:\n<zeebe:formDefinition externalReference='custom-key' />\n\nFeatures:\n- externalReference specifies custom identifier\n- Can reference external application, URL, custom form\n- Interpretation depends on your implementation\n- NOT shown in Tasklist (handled by custom application)\n\nComplete Example from Official Docs:\n<bpmn:userTask id='configure' name='Configure'>\n  <bpmn:extensionElements>\n    <zeebe:formDefinition formId='configure-control-process' />\n    <zeebe:assignmentDefinition assignee='= default_controller' candidateGroups='controllers, auditors' />\n    <zeebe:taskSchedule dueDate='= task_finished_deadline' followUpDate='= now() + duration(\"P12D\")' />\n    <zeebe:userTask />\n  </bpmn:extensionElements>\n</bpmn:userTask>\n\nVariable Handling:\n- Form field IDs become process variable names\n- Values captured in form stored as variables\n- Available to subsequent tasks\n- Supports all Camunda Form field types\n\nForm Deployment:\n- Create in Camunda Modeler\n- Set form ID in properties\n- Deploy with process or separately\n- Ensure formId matches exactly",
+        "metadata": {
+          "type": "documentation",
+          "doc_category": "configuration",
+          "element_type": "user_task",
+          "config_aspect": "forms",
+          "camunda_version": "8.5",
+          "features": ["forms", "form_id", "external_reference", "camunda_forms"],
+          "source": "Camunda 8.5 Official Documentation"
+        }
+      },
+      {
+        "id": "config_user_task_headers",
+        "content": "User Task - Task Headers Configuration\n\nUser tasks can define task headers as static metadata.\n\nSyntax:\n<zeebe:taskHeaders>\n  <zeebe:header key='headerName' value='headerValue' />\n  <zeebe:header key='anotherHeader' value='anotherValue' />\n</zeebe:taskHeaders>\n\nPurpose:\n- Static metadata stored with user task\n- Available to tasklist applications\n- Can be used as configuration parameters\n- Not process variables\n\nExample with User Task:\n<bpmn:userTask id='myTask' name='My Task'>\n  <bpmn:extensionElements>\n    <zeebe:taskHeaders>\n      <zeebe:header key='priority' value='high' />\n      <zeebe:header key='category' value='approval' />\n    </zeebe:taskHeaders>\n    <zeebe:assignmentDefinition candidateGroups='managers' />\n    <zeebe:userTask />\n  </bpmn:extensionElements>\n</bpmn:userTask>\n\nCommon Use Cases:\n- Priority indicators\n- Category classifications\n- UI configuration\n- Custom application metadata\n- Reporting tags\n\nHeaders vs Variables:\nHeaders:\n- Static configuration\n- Not part of process state\n- Available in task context\n- Cannot use in gateway conditions\n\nVariables:\n- Dynamic process data\n- Part of process state\n- Available throughout workflow\n- Can use in expressions\n\nAccess:\n- Available through Tasklist API\n- Can drive custom UI behavior\n- Used by custom applications",
+        "metadata": {
+          "type": "documentation",
+          "doc_category": "configuration",
+          "element_type": "user_task",
+          "config_aspect": "task_headers",
+          "camunda_version": "8.5",
+          "features": ["task_headers", "metadata"],
+          "source": "Camunda 8.5 Official Documentation"
+        }
+      },
+      {
+        "id": "config_user_task_variable_mappings",
+        "content": "User Task - Variable Mappings\n\nUser tasks support input and output variable mappings to transform data.\n\nDefault Behavior:\nWithout mappings, all user task variables merge into process instance.\n\nInput Mappings:\nTransform process variables before sending to user task.\n\nOutput Mappings:\nCustomize how user task variables merge into process.\n\nConfiguration applies same as service tasks:\n<zeebe:ioMapping>\n  <zeebe:input source='= order.id' target='orderId' />\n  <zeebe:input source='= customer.email' target='email' />\n  <zeebe:output source='= approved' target='approvalStatus' />\n  <zeebe:output source='= comments' target='approverComments' />\n</zeebe:ioMapping>\n\nComplete Example:\n<bpmn:userTask id='approveOrder' name='Approve Order'>\n  <bpmn:extensionElements>\n    <zeebe:ioMapping>\n      <zeebe:input source='= order.id' target='orderId' />\n      <zeebe:input source='= order.amount' target='amount' />\n      <zeebe:output source='= decision' target='approvalDecision' />\n    </zeebe:ioMapping>\n    <zeebe:formDefinition formId='approval-form' />\n    <zeebe:assignmentDefinition candidateGroups='approvers' />\n    <zeebe:userTask />\n  </bpmn:extensionElements>\n</bpmn:userTask>\n\nUse Cases:\n- Simplify data sent to forms\n- Rename variables for clarity\n- Extract nested properties\n- Structure output data\n- Prevent variable conflicts",
+        "metadata": {
+          "type": "documentation",
+          "doc_category": "configuration",
+          "element_type": "user_task",
+          "config_aspect": "variable_mappings",
+          "camunda_version": "8.5",
+          "features": ["io_mapping", "input_mapping", "output_mapping"],
+          "source": "Camunda 8.5 Official Documentation"
+        }
+      },
+      {
+        "id": "best_practice_user_task",
+        "content": "User Task - Best Practices\n\nASSIGNMENT BEST PRACTICES:\n\n1. Always Include zeebe:userTask Element\nCRITICAL: Don't forget <zeebe:userTask /> extension element.\nWithout it, task behaves like service task.\n\n2. Use Correct Element Capitalization\nCorrect: zeebe:assignmentDefinition (capital A, capital D)\nWrong: zeebe:assignmentDefinition (lowercase)\n\n3. Prefer Groups Over Individual Users\nGood: candidateGroups='approvers'\nAvoid: candidateUsers='john, jane, mike'\n\nGroups provide flexibility when team members change.\n\n4. Use Expressions for Dynamic Assignment\nWhen assignment depends on data:\nassignee='= default_controller'\ncandidateGroups='= reviewer_roles'\n\nEnables data-driven assignment.\n\n5. Match User IDs to Authentication\n- Camunda 8 (email): Use email addresses\n- In SaaS: User IDs are lowercase\n- IAM: Use IAM username\n\nFORM BEST PRACTICES:\n\n1. Use Camunda Forms When Possible\nAdvantages:\n- Visual editing in Modeler\n- Displayed in Tasklist\n- Automatic variable mapping\n- Version controlled with process\n\n2. Match Form Field IDs to Variable Names\nIf gateway uses 'approvalDecision':\n- Form field ID: 'approvalDecision'\n- Automatic mapping, no confusion\n\n3. Deploy Forms with Process\nEnsure forms deployed before starting instances.\n\nSCHEDULING BEST PRACTICES:\n\n1. Use ISO 8601 Format with Timezone\nRequired: 2023-02-28T13:13:10+02:00\nNot valid: 2023-02-28 13:13:10\n\n2. Use Expressions for Relative Dates\nGood: followUpDate='= now() + duration(\"P12D\")'\nAvoid: Hard-coded future dates\n\n3. Set Appropriate Due Dates\nBased on SLAs and business requirements.\n\nNAMING:\n\n1. Use Descriptive Task Names\nGood: 'Approve Purchase Order'\nAvoid: 'Approval'\n\n2. Use Descriptive IDs\nGood: 'Activity_ApproveOrder'\nAvoid: 'Activity_1'\n\nVARIABLE MAPPINGS:\n\n1. Use When Needed\nDon't map unnecessarily if default behavior works.\n\n2. Simplify Form Data\nMap only required variables to forms.\n\n3. Structure Output\nUse output mapping to organize results.",
+        "metadata": {
+          "type": "documentation",
+          "doc_category": "best_practice",
+          "element_type": "user_task",
+          "camunda_version": "8.5",
+          "topics": ["assignment", "forms", "scheduling", "zeebe_user_task"],
+          "source": "Camunda 8.5 Official Documentation"
+        }
+      },
+      {
+        "id": "common_mistakes_user_task",
+        "content": "User Task - Common Mistakes\n\nMISTAKE 1: Missing zeebe:userTask Element\n\nError:\n<bpmn:userTask id='Activity_1'>\n  <bpmn:extensionElements>\n    <zeebe:assignmentDefinition candidateGroups='team' />\n  </bpmn:extensionElements>\n</bpmn:userTask>\n\nProblem: Without <zeebe:userTask />, task behaves like service task.\n\nSolution:\n<bpmn:userTask id='Activity_1'>\n  <bpmn:extensionElements>\n    <zeebe:assignmentDefinition candidateGroups='team' />\n    <zeebe:userTask />\n  </bpmn:extensionElements>\n</bpmn:userTask>\n\nMISTAKE 2: Wrong Element Name Capitalization\n\nError:\n<zeebe:assignmentdefinition candidateGroups='team' />\n\nProblem: Element name is case-sensitive.\n\nSolution:\n<zeebe:assignmentDefinition candidateGroups='team' />\n\nNote: Capital A and capital D in AssignmentDefinition.\n\nMISTAKE 3: Missing Expression Prefix\n\nError:\n<zeebe:assignmentDefinition assignee='default_controller' />\n\nProblem: Treats as literal string, not variable reference.\n\nSolution:\n<zeebe:assignmentDefinition assignee='= default_controller' />\n\nPrefix expressions with '='.\n\nMISTAKE 4: Wrong Date Format\n\nError:\n<zeebe:taskSchedule dueDate='2023-02-28 13:13:10' />\n\nProblem: Missing timezone, not ISO 8601 format.\n\nSolution:\n<zeebe:taskSchedule dueDate='2023-02-28T13:13:10+02:00' />\n\nMust include timezone (Z or offset).\n\nMISTAKE 5: Form Key Mismatch\n\nError:\nTask: formId='approvalForm'\nActual form ID: 'approval-form'\n\nProblem: IDs don't match (case-sensitive).\n\nSolution: Ensure exact match.\n\nMISTAKE 6: Wrong Assignee Format\n\nError:\nUsing username when system expects email.\n\nSolution:\n- SaaS with email login: Use email address\n- Must match authentication method\n\nMISTAKE 7: Job Worker Implementation Confusion\n\nError:\nUsing service task patterns for Zeebe user tasks.\n\nSolution:\n- Zeebe user tasks: Include <zeebe:userTask />\n- Job worker tasks: Omit <zeebe:userTask />\n- Different implementations, different patterns\n\nDEBUGGING:\n\nTask not in Tasklist:\n1. Check zeebe:userTask element present\n2. Check assignment matches your user\n3. Check process deployed\n4. Check identity provider configuration\n\nForm not loading:\n1. Check formId exact match\n2. Check form deployed\n3. Check form definition valid",
+        "metadata": {
+          "type": "documentation",
+          "doc_category": "common_mistake",
+          "element_type": "user_task",
+          "camunda_version": "8.5",
+          "topics": ["troubleshooting", "errors", "zeebe_user_task"],
+          "source": "Camunda 8.5 Official Documentation"
+        }
+      },
+      {
+        "id": "info_job_worker_implementation",
+        "content": "User Task - Job Worker Implementation\n\nCamunda 8.5 supports two user task implementations:\n\n1. Zeebe User Tasks (Recommended for 8.5+)\n2. Job Worker Implementation (Legacy, for compatibility)\n\nZEEBE USER TASKS:\n\nMarked by zeebe:userTask extension element:\n<bpmn:userTask id='task1'>\n  <bpmn:extensionElements>\n    <zeebe:assignmentDefinition candidateGroups='team' />\n    <zeebe:userTask />\n  </bpmn:extensionElements>\n</bpmn:userTask>\n\nFeatures:\n- Full task lifecycle managed by Zeebe\n- Visible in Tasklist\n- Assignments, scheduling, forms\n- Zeebe User Task API\n- Recommended for Camunda 8.5\n\nJOB WORKER IMPLEMENTATION:\n\nWithout zeebe:userTask element:\n<bpmn:userTask id='task1'>\n  <bpmn:extensionElements>\n    <!-- No zeebe:userTask element -->\n  </bpmn:extensionElements>\n</bpmn:userTask>\n\nFeatures:\n- Behaves like service task\n- Creates job with type io.camunda.zeebe:userTask\n- External job worker processes\n- Custom lifecycle management\n- Limited Zeebe integration\n\nLimitations of Job Worker Implementation:\n- No lifecycle insight in engine\n- Limited metrics and reporting\n- Assignment/scheduling in task headers only\n- Cannot use Zeebe User Task API\n- Must manage task state externally\n- Limited to service task capabilities\n\nWhen to Use Job Worker:\n- Upgrading from Camunda 8.4 or earlier\n- Require very specific custom implementation\n- Incompatible with Zeebe user task features\n\nMigration:\nIf using Camunda 8.4 or earlier and upgraded to 8.5:\n- Existing tasks use job worker implementation\n- Consider migrating to Zeebe user tasks\n- Refer to migration guide for details\n\nForm Reference Differences:\nZeebe user tasks: externalReference attribute\nJob worker tasks: formKey attribute\n\n<zeebe:formDefinition externalReference='custom' />  (Zeebe)\n<zeebe:formDefinition formKey='custom' />  (Job worker)",
+        "metadata": {
+          "type": "documentation",
+          "doc_category": "feature_comparison",
+          "element_type": "user_task",
+          "camunda_version": "8.5",
+          "topics": ["job_worker", "zeebe_user_task", "implementation", "migration"],
+          "source": "Camunda 8.5 Official Documentation"
+        }
+      }
+      
+    ]
+  }

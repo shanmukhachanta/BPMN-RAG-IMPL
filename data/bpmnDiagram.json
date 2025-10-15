@@ -1,0 +1,35 @@
+{
+    "knowledge_base": {
+      "source": "Camunda 8.5 Official Documentation",
+      "element": "bpmn_diagram",
+      "version": "8.5",
+      "created_date": "2025-10-15",
+      "document_count": 2
+    },
+    "documents": [
+      {
+        "id": "doc_bpmn_diagram_requirements",
+        "content": "BPMN Diagram - Required for Camunda Modeler\n\nCRITICAL: Every BPMN workflow MUST include a <bpmndi:BPMNDiagram> section for visual layout. Without this, Camunda Modeler will crash or fail to import.\n\nSTRUCTURE:\n\n<bpmndi:BPMNDiagram id=\"BPMNDiagram_1\">\n  <bpmndi:BPMNPlane id=\"BPMNPlane_1\" bpmnElement=\"Process_ID\">\n    <!-- Shapes for tasks, events, gateways -->\n    <!-- Edges for sequence flows -->\n  </bpmndi:BPMNPlane>\n</bpmndi:BPMNDiagram>\n\nREQUIRED ELEMENTS:\n\n1. BPMNShape for Every Task/Event/Gateway:\n<bpmndi:BPMNShape id=\"Activity_Task1_di\" bpmnElement=\"Activity_Task1\">\n  <dc:Bounds x=\"270\" y=\"77\" width=\"100\" height=\"80\" />\n</bpmndi:BPMNShape>\n\n2. BPMNEdge for Every Sequence Flow:\n<bpmndi:BPMNEdge id=\"Flow_1_di\" bpmnElement=\"Flow_1\">\n  <di:waypoint x=\"215\" y=\"117\" />\n  <di:waypoint x=\"270\" y=\"117\" />\n</bpmndi:BPMNEdge>\n\nLINKING RULES:\n- Shape id convention: element_id + \"_di\"\n- bpmnElement attribute MUST match element ID exactly\n- Every process element needs a corresponding diagram shape\n\nSTANDARD SIZES:\n- Start/End Events: width=\"36\" height=\"36\"\n- Tasks: width=\"100\" height=\"80\"\n- Gateways: width=\"50\" height=\"50\"\n\nPOSITIONING:\n- Start elements around x=\"150-180\"\n- Space elements 90-100 pixels apart horizontally\n- Align elements vertically on same y-coordinate\n- Events centered at y=\"100-120\"\n- Tasks adjusted so centers align with events",
+        "metadata": {
+          "type": "documentation",
+          "doc_category": "requirement",
+          "element_type": "bpmn_diagram",
+          "camunda_version": "8.5",
+          "severity": "mandatory",
+          "source": "Camunda 8.5 Official Documentation"
+        }
+      },
+      {
+        "id": "xml_bpmn_diagram_positioning",
+        "content": "BPMN Diagram - Positioning and Layout Guide\n\nCOORDINATE SYSTEM:\n- Origin (0,0) is top-left corner\n- x increases to the right\n- y increases downward  \n- Units are pixels\n\nSTANDARD LAYOUT PATTERN:\n\nStart Event: x=\"179\" y=\"99\" (center at 197, 117)\nFirst Task: x=\"270\" y=\"77\" (center at 320, 117)\nEnd Event: x=\"432\" y=\"99\" (center at 450, 117)\n\nHORIZONTAL SPACING:\n- Between start and task: ~90 pixels\n- Between task and end: ~160 pixels  \n- General rule: 90-100 pixels between elements\n\nVERTICAL ALIGNMENT:\n- Calculate centers to align on same horizontal line\n- Event center: bounds.y + 18 (half of 36)\n- Task center: bounds.y + 40 (half of 80)\n- For alignment: task.y = event.y - 22\n\nWAYPOINT CALCULATION:\n\nFor flow from Start Event (x=179) to Task (x=270):\n1. Start center: x=179+18=197, y=99+18=117\n2. Task left edge: x=270, center y=77+40=117\n3. Waypoints: (197, 117) -> (270, 117)\n\nFor flow from Task (x=270) to End Event (x=432):\n1. Task right edge: x=270+100=370, center y=117\n2. End center: x=432+18=450, y=99+18=117\n3. Waypoints: (370, 117) -> (432, 117)\n\nMULTIPLE TASKS:\n\nTask 1: x=\"270\"\nTask 2: x=\"420\" (270 + 100 + 50 spacing)\nTask 3: x=\"570\" (420 + 100 + 50 spacing)\n\nPARALLEL PATHS:\n\nUpper path: y=\"60\" (task center at y=100)\nLower path: y=\"180\" (task center at y=220)\nGateway: y=\"90\" (center at y=115, between paths)",
+        "metadata": {
+          "type": "documentation",
+          "doc_category": "configuration",
+          "element_type": "bpmn_diagram",
+          "camunda_version": "8.5",
+          "features": ["positioning", "layout", "coordinates"],
+          "source": "Camunda 8.5 Official Documentation"
+        }
+      }
+    ]
+  }
